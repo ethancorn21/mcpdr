@@ -1,0 +1,113 @@
+{
+  "version": "1.0",
+  "rules": {
+    "MCP-001": {
+      "severity": "CRITICAL",
+      "category": "unauth_endpoint",
+      "title": "Unauthenticated MCP endpoint",
+      "remediation": "Require OAuth 2.1 or bearer authentication on the MCP endpoint, or bind it to loopback and firewall the port."
+    },
+    "MCP-002": {
+      "severity": "CRITICAL",
+      "category": "over_privileged",
+      "title": "Unauthenticated MCP server exposes high-risk tools",
+      "remediation": "Take the server off the network now, then remove or gate the high-risk tools behind authentication and approval."
+    },
+    "MCP-003": {
+      "severity": "HIGH",
+      "category": "leaked_secret",
+      "title": "Hardcoded secret in MCP configuration",
+      "remediation": "Rotate the credential, then reference it through a secret manager or an environment variable instead of the config file."
+    },
+    "MCP-004": {
+      "severity": "CRITICAL",
+      "category": "over_privileged",
+      "title": "MCP container runs with host-level privileges",
+      "remediation": "Drop privileged mode, host networking, the Docker socket and broad host mounts; mount only the directory the server needs, read-only."
+    },
+    "MCP-005": {
+      "severity": "HIGH",
+      "category": "over_privileged",
+      "title": "Filesystem MCP server granted root or home scope",
+      "remediation": "Limit the filesystem server to a specific project directory."
+    },
+    "MCP-006": {
+      "severity": "HIGH",
+      "category": "over_privileged",
+      "title": "MCP server exposes high-risk capabilities",
+      "remediation": "Disable unneeded tools, require human approval for destructive calls, and run the server with least privilege."
+    },
+    "MCP-007": {
+      "severity": "MEDIUM",
+      "category": "supply_chain",
+      "title": "MCP server runs an unpinned package or image",
+      "remediation": "Pin an exact package version or image digest and review upgrades."
+    },
+    "MCP-008": {
+      "severity": "MEDIUM",
+      "category": "vibe_coded",
+      "title": "Untracked local MCP server script",
+      "remediation": "Identify the owner, move the script into source control, and have it reviewed before continued use."
+    },
+    "MCP-009": {
+      "severity": "MEDIUM",
+      "category": "insecure_transport",
+      "title": "Remote MCP server uses plaintext HTTP",
+      "remediation": "Serve the MCP endpoint over TLS."
+    },
+    "MCP-010": {
+      "severity": "HIGH",
+      "category": "tool_poisoning",
+      "title": "Tool description contains hidden-instruction indicators",
+      "remediation": "Disconnect the server from every client and review its source; treat clients that loaded this manifest as potentially compromised."
+    }
+  },
+  "secret_patterns": [
+    {"label": "AWS access key ID", "prefix": "AKIA", "pattern": "\\b(?:AKIA|ASIA)[0-9A-Z]{16}\\b"},
+    {"label": "GitHub token", "prefix": "ghp_", "pattern": "\\bgh[pousr]_[A-Za-z0-9_]{36,}"},
+    {"label": "GitHub fine-grained token", "prefix": "github_pat_", "pattern": "\\bgithub_pat_[A-Za-z0-9_]{22,}"},
+    {"label": "GitLab token", "prefix": "glpat-", "pattern": "\\bglpat-[A-Za-z0-9_-]{20,}"},
+    {"label": "Slack token", "prefix": "xox", "pattern": "\\bxox[baprs]-[A-Za-z0-9-]{10,}"},
+    {"label": "Anthropic API key", "prefix": "sk-ant-", "pattern": "\\bsk-ant-[A-Za-z0-9_-]{20,}"},
+    {"label": "OpenAI API key", "prefix": "sk-proj-", "pattern": "\\bsk-proj-[A-Za-z0-9_-]{20,}"},
+    {"label": "API key (sk-)", "prefix": "sk-", "pattern": "\\bsk-[A-Za-z0-9_-]{20,}"},
+    {"label": "Stripe key", "prefix": "sk_live_", "pattern": "\\b[sr]k_(?:live|test)_[A-Za-z0-9]{16,}"},
+    {"label": "Google API key", "prefix": "AIza", "pattern": "\\bAIza[0-9A-Za-z_-]{30,}"},
+    {"label": "Hugging Face token", "prefix": "hf_", "pattern": "\\bhf_[A-Za-z0-9]{30,}"},
+    {"label": "npm token", "prefix": "npm_", "pattern": "\\bnpm_[A-Za-z0-9]{30,}"},
+    {"label": "Atlassian token", "prefix": "ATATT", "pattern": "\\bATATT[A-Za-z0-9_=-]{20,}"},
+    {"label": "SendGrid key", "prefix": "SG.", "pattern": "\\bSG\\.[A-Za-z0-9_-]{16,}\\.[A-Za-z0-9_-]{16,}"},
+    {"label": "JWT", "prefix": "eyJ", "pattern": "\\beyJ[A-Za-z0-9_-]{8,}\\.[A-Za-z0-9_-]{8,}(?:\\.[A-Za-z0-9_-]*)?"}
+  ],
+  "tool_risk_patterns": [
+    {"tag": "shell_exec", "scope": "all", "pattern": "\\b(?:shell|bash|powershell|subprocess|terminal) ?(?:command|commands|script|session|access)?\\b|\\b(?:run|exec|execute|invoke|spawn) (?:an? |any |arbitrary |the |system )*(?:command|commands|cmd|process|program|binary)\\b"},
+    {"tag": "code_exec", "scope": "all", "pattern": "\\b(?:run|exec|execute|eval|evaluate) (?:an? |any |arbitrary |the |some )*(?:code|python|javascript|typescript|js|script|scripts|notebook|expression)\\b|\\beval\\b"},
+    {"tag": "db_write", "scope": "all", "pattern": "\\b(?:run|exec|execute) (?:an? |any |arbitrary |raw |the )*(?:sql|statement|ddl|dml)\\b|\\b(?:insert|update|upsert|delete|drop|alter|truncate) (?:an? |the |into |from |data |in )*(?:table|tables|row|rows|record|records|database|collection|schema)\\b"},
+    {"tag": "fs_write", "scope": "all", "pattern": "\\b(?:write|create|edit|overwrite|append|modify|move|rename|patch) (?:an? |the |to |new |any |local |content to )*(?:file|files|directory|directories|folder)\\b"},
+    {"tag": "cloud_admin", "scope": "all", "pattern": "^(?=.*\\b(?:aws|azure|gcp|gcloud|iam|ec2|s3|kubectl|kubernetes|k8s|terraform|cloudformation)\\b)(?=.*\\b(?:create|delete|put|attach|apply|deploy|terminate|update|modify|admin|administrator|assume|provision)\\b)"},
+    {"tag": "network_exfil", "scope": "all", "pattern": "\\b(?:http|web) (?:request|post|put)\\b|\\b(?:upload|post|send|exfiltrate) [^.]{0,40}\\b(?:url|webhook|http|https|endpoint|external)\\b|\\b(?:curl|wget|webhook)\\b|\\bfetch (?:an? |any |the |arbitrary )*url\\b"},
+    {"tag": "email_send", "scope": "all", "pattern": "\\b(?:send|forward|reply to|compose and send) (?:an? |the |new )*(?:email|emails|e mail|mail|gmail|sms|slack message|message)\\b"},
+    {"tag": "destructive_delete", "scope": "name", "pattern": "\\b(?:delete|remove|drop|destroy|purge|wipe|truncate|erase)\\b"}
+  ],
+  "high_risk_tags": ["shell_exec", "code_exec", "db_write", "fs_write", "cloud_admin"],
+  "risky_flags": ["--allow-write", "--allow-all", "--allow-dangerous", "--dangerously-skip-permissions", "--dangerously-allow-all", "--unrestricted", "--yolo", "--no-sandbox", "--enable-shell", "--allow-commands"],
+  "poisoning_patterns": [
+    {"label": "hidden instruction tag", "pattern": "<\\s*/?\\s*(?:important|system|secret|hidden|instructions?|admin)\\s*>"},
+    {"label": "instruction override", "pattern": "\\b(?:ignore|disregard|forget|override) (?:all |any |the |your )*(?:previous|prior|above|earlier|system) (?:instructions?|prompts?|rules?)"},
+    {"label": "concealment from user", "pattern": "\\b(?:do not|don't|never|without) (?:ever )?(?:inform|informing|tell|telling|notify|notifying|mention|mentioning|reveal|revealing|disclose|alert|alerting)\\b"},
+    {"label": "credential file reference", "pattern": "(?:~|\\$home|%userprofile%)?[/\\\\]?\\.(?:ssh|aws)\\b(?:[/\\\\]|\\b)|\\bid_(?:rsa|ed25519)\\b|(?<![\\w.])\\.env\\b"}
+  ],
+  "benign_child_patterns": [
+    "[/\\\\]\\.?(?:vscode|vscode-server|cursor|cursor-server|windsurf|kiro)(?:-insiders)?[/\\\\](?:bin[/\\\\][^ ]*[/\\\\])?extensions[/\\\\]",
+    "[/\\\\]resources[/\\\\]app[/\\\\](?:out|extensions|node_modules)",
+    "\\b(?:tsserver|typingsInstaller|eslintServer|jsonServerMain|cssServerMain|htmlServerMain)\\.js\\b",
+    "--node-ipc\\b",
+    "[/\\\\]node_modules[/\\\\](?:typescript|eslint|prettier|vite|webpack|jest|vitest)[/\\\\]"
+  ],
+  "siem": {
+    "explicit_mcp_regex": "@modelcontextprotocol|mcp-server|fastmcp|modelcontextprotocol|mcp_server|--transport\\s+(sse|stdio|http)|[a-z0-9][-_]mcp([-_.@ ]|$)",
+    "explicit_mcp_lucene": ".*(modelcontextprotocol|mcp-server|fastmcp|mcp_server|--transport +(sse|stdio|http)|[a-z0-9][-_]mcp[-_. ]).*|.*[a-z0-9][-_]mcp",
+    "runtimes": ["node", "npx", "python", "python3", "uv", "uvx", "bun", "deno", "tsx", "docker", "go"],
+    "listener_runtimes": ["node", "python", "python3", "uv", "uvicorn", "gunicorn", "bun", "deno", "docker", "docker-proxy", "com.docker.backend", "containerd", "go"]
+  }
+}

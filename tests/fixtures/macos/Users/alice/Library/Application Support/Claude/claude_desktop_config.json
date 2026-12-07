@@ -1,0 +1,9 @@
+{
+  "globalShortcut": "",
+  "mcpServers": {
+    "fetch": {
+      "command": "/opt/homebrew/bin/uvx",
+      "args": ["mcp-server-fetch==2025.4.7"]
+    }
+  }
+}

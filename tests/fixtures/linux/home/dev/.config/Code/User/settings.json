@@ -1,0 +1,4 @@
+{
+  "editor.fontSize": 13, // not an MCP setting
+  "mcp": { "servers": { "broken-ref": { "command": "npx", "args": ["-y", "pinned-mcp@2.1.0"], "env": { "API_TOKEN": "YOUR_TOKEN_HERE" } } } }
+}

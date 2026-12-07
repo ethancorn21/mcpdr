@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcpdr"
+version = "0.1.0"
+description = "MCP Detection & Response: fleet-wide shadow MCP discovery and security auditing"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+keywords = ["mcp", "model-context-protocol", "security", "siem", "edr", "detection", "shadow-ai"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+]
+dependencies = []
+
+[project.scripts]
+mcpdr = "mcpdr.cli.main:main"
+
+[tool.setuptools]
+packages = [
+    "mcpdr",
+    "mcpdr.core",
+    "mcpdr.core.auditor",
+    "mcpdr.core.parsers",
+    "mcpdr.core.reporters",
+    "mcpdr.connectors",
+    "mcpdr.cli",
+    "mcpdr._demo",
+]
+
+[tool.setuptools.package-dir]
+"mcpdr" = "mcpdr"
+"mcpdr._demo" = "tests"
+
+[tool.setuptools.package-data]
+"mcpdr.core" = ["data/*.json"]
+"mcpdr._demo" = ["fixtures/**/*", "fixtures/**/.*", "fixtures/**/.*/**/*"]

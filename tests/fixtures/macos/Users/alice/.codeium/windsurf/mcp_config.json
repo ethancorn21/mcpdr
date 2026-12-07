@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "design-notes": {
+      "serverUrl": "https://notes.corp.example/sse"
+    },
+    "openai-bridge": {
+      "command": "npx",
+      "args": ["-y", "openai-bridge-mcp@1.2.0", "--api-key", "sk-proj-FAKEfake0000FAKEfake1111FAKEfakeZ9y8"]
+    }
+  }
+}

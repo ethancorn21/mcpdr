@@ -1,0 +1,22 @@
+{
+  "numStartups": 41,
+  "mcpServers": {
+    "time": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": ["mcp-server-time==2025.9.25"],
+      "env": {}
+    }
+  },
+  "projects": {
+    "/Users/alice/work/billing.app": {
+      "mcpServers": {
+        "billing-search": {
+          "type": "http",
+          "url": "https://search.corp.example/mcp?api_key=FakeQueryKey0011223344",
+          "headers": { "X-Api-Key": "FakeHeaderKey5566778899" }
+        }
+      }
+    }
+  }
+}

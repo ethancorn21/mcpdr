@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "jira-helper": {
+      "command": "python",
+      "args": ["/Users/alice/dev/my_jira_mcp.py"],
+      "env": { "JIRA_PASSWORD": "Fake-Jira-Pw-2026!" }
+    },
+    "random": {
+      "command": "npx",
+      "args": ["-y", "some-random-mcp"]
+    },
+    "team-search": {
+      "url": "http://10.0.0.42:3001/mcp"
+    }
+  }
+}

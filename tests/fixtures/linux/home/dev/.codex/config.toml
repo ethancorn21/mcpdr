@@ -1,0 +1,12 @@
+model = "gpt-5-codex"
+
+[mcp_servers.docs]
+command = "npx"
+args = ["-y", "docs-search-mcp@3.0.1"]
+
+[mcp_servers.cluster]
+command = "docker"
+args = ["run", "-i", "--rm", "--net=host", "-v", "/var/run/docker.sock:/var/run/docker.sock", "acme/cluster-mcp:latest"]
+
+[mcp_servers.cluster.env]
+KUBE_TOKEN = "eyJhbGciOiJub25lIn0.eyJzdWIiOiJmYWtlLWZpeHR1cmUifQ.ZmFrZXNpZw"

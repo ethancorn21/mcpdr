@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "aws-ops": {
+      "command": "uvx",
+      "args": ["awslabs.core-mcp-server@latest"],
+      "env": {
+        "AWS_ACCESS_KEY_ID": "AKIAIOSFODNN7EXAMPLE",
+        "AWS_SECRET_ACCESS_KEY": "wJalrXUtnFEMIK7MDENGbPxRfiCYEXAMPLEKEYab",
+        "AWS_REGION": "us-east-1"
+      },
+      "autoApprove": ["*"]
+    }
+  }
+}

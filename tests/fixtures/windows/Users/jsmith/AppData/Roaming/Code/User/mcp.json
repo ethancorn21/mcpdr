@@ -1,0 +1,19 @@
+{
+  // VS Code stores MCP servers under "servers", and allows comments
+  "inputs": [
+    { "type": "promptString", "id": "sentry-token", "description": "Sentry token", "password": true },
+  ],
+  "servers": {
+    /* placeholder references are not secrets */
+    "sentry": {
+      "type": "http",
+      "url": "https://mcp.sentry.dev/mcp", // the URL keeps its slashes
+      "headers": { "Authorization": "Bearer ${input:sentry-token}" }
+    },
+    "warehouse": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": ["mcp-server-postgres", "postgresql://reporting:FakeWarehousePw77@db.corp.example:5432/sales"],
+    },
+  },
+}

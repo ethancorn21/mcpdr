@@ -1,0 +1,197 @@
+{
+  "version": "1.0",
+  "harnesses": [
+    {
+      "id": "claude_desktop",
+      "display_name": "Claude Desktop",
+      "process_names": ["claude", "claude.exe", "Claude Helper"],
+      "format": "json",
+      "servers_keys": ["mcpServers"],
+      "config_paths": {
+        "windows": ["~\\AppData\\Roaming\\Claude\\claude_desktop_config.json"],
+        "macos": ["~/Library/Application Support/Claude/claude_desktop_config.json"],
+        "linux": ["~/.config/Claude/claude_desktop_config.json"]
+      }
+    },
+    {
+      "id": "claude_code",
+      "display_name": "Claude Code",
+      "process_names": ["claude", "claude.exe"],
+      "format": "json",
+      "servers_keys": ["mcpServers", "projects.*.mcpServers"],
+      "config_paths": {
+        "windows": ["~\\.claude.json", "~\\.claude\\settings.json"],
+        "macos": ["~/.claude.json", "~/.claude/settings.json"],
+        "linux": ["~/.claude.json", "~/.claude/settings.json"]
+      }
+    },
+    {
+      "id": "cursor",
+      "display_name": "Cursor",
+      "process_names": ["cursor", "cursor.exe", "Cursor Helper", "Cursor Helper (Plugin)"],
+      "format": "json",
+      "servers_keys": ["mcpServers"],
+      "config_paths": {
+        "windows": ["~\\.cursor\\mcp.json"],
+        "macos": ["~/.cursor/mcp.json"],
+        "linux": ["~/.cursor/mcp.json"]
+      }
+    },
+    {
+      "id": "vscode",
+      "display_name": "VS Code",
+      "process_names": ["code", "code.exe", "code-insiders", "code-insiders.exe", "Code - Insiders.exe", "Code Helper", "Code Helper (Plugin)"],
+      "format": "json",
+      "servers_keys": ["servers", "mcp.servers"],
+      "config_paths": {
+        "windows": ["~\\AppData\\Roaming\\Code\\User\\mcp.json", "~\\AppData\\Roaming\\Code\\User\\settings.json"],
+        "macos": ["~/Library/Application Support/Code/User/mcp.json", "~/Library/Application Support/Code/User/settings.json"],
+        "linux": ["~/.config/Code/User/mcp.json", "~/.config/Code/User/settings.json"]
+      }
+    },
+    {
+      "id": "kiro",
+      "display_name": "Kiro",
+      "process_names": ["kiro", "kiro.exe", "Kiro Helper (Plugin)"],
+      "format": "json",
+      "servers_keys": ["mcpServers"],
+      "config_paths": {
+        "windows": ["~\\.kiro\\settings\\mcp.json"],
+        "macos": ["~/.kiro/settings/mcp.json"],
+        "linux": ["~/.kiro/settings/mcp.json"]
+      }
+    },
+    {
+      "id": "windsurf",
+      "display_name": "Windsurf",
+      "process_names": ["windsurf", "windsurf.exe", "Windsurf Helper (Plugin)"],
+      "format": "json",
+      "servers_keys": ["mcpServers"],
+      "config_paths": {
+        "windows": ["~\\.codeium\\windsurf\\mcp_config.json"],
+        "macos": ["~/.codeium/windsurf/mcp_config.json"],
+        "linux": ["~/.codeium/windsurf/mcp_config.json"]
+      }
+    },
+    {
+      "id": "cline",
+      "display_name": "Cline",
+      "process_names": ["code", "code.exe"],
+      "format": "json",
+      "servers_keys": ["mcpServers"],
+      "config_paths": {
+        "windows": ["~\\AppData\\Roaming\\Code\\User\\globalStorage\\saoudrizwan.claude-dev\\settings\\cline_mcp_settings.json"],
+        "macos": ["~/Library/Application Support/Code/User/globalStorage/saoudrizwan.claude-dev/settings/cline_mcp_settings.json"],
+        "linux": ["~/.config/Code/User/globalStorage/saoudrizwan.claude-dev/settings/cline_mcp_settings.json"]
+      }
+    },
+    {
+      "id": "roo_code",
+      "display_name": "Roo Code",
+      "process_names": ["code", "code.exe"],
+      "format": "json",
+      "servers_keys": ["mcpServers"],
+      "config_paths": {
+        "windows": ["~\\AppData\\Roaming\\Code\\User\\globalStorage\\rooveterinaryinc.roo-cline\\settings\\mcp_settings.json"],
+        "macos": ["~/Library/Application Support/Code/User/globalStorage/rooveterinaryinc.roo-cline/settings/mcp_settings.json"],
+        "linux": ["~/.config/Code/User/globalStorage/rooveterinaryinc.roo-cline/settings/mcp_settings.json"]
+      }
+    },
+    {
+      "id": "codex",
+      "display_name": "OpenAI Codex CLI",
+      "process_names": ["codex", "codex.exe"],
+      "format": "toml",
+      "servers_keys": ["mcp_servers"],
+      "config_paths": {
+        "windows": ["~\\.codex\\config.toml"],
+        "macos": ["~/.codex/config.toml"],
+        "linux": ["~/.codex/config.toml"]
+      }
+    },
+    {
+      "id": "gemini_cli",
+      "display_name": "Gemini CLI",
+      "process_names": ["gemini", "gemini.exe"],
+      "format": "json",
+      "servers_keys": ["mcpServers"],
+      "config_paths": {
+        "windows": ["~\\.gemini\\settings.json"],
+        "macos": ["~/.gemini/settings.json"],
+        "linux": ["~/.gemini/settings.json"]
+      }
+    },
+    {
+      "id": "zed",
+      "display_name": "Zed",
+      "process_names": ["zed", "zed.exe"],
+      "format": "json",
+      "servers_keys": ["context_servers"],
+      "config_paths": {
+        "windows": ["~\\AppData\\Roaming\\Zed\\settings.json"],
+        "macos": ["~/.config/zed/settings.json", "~/Library/Application Support/Zed/settings.json"],
+        "linux": ["~/.config/zed/settings.json"]
+      }
+    },
+    {
+      "id": "opencode",
+      "display_name": "OpenCode",
+      "process_names": ["opencode", "opencode.exe"],
+      "format": "json",
+      "servers_keys": ["mcp"],
+      "config_paths": {
+        "windows": ["~\\.config\\opencode\\opencode.json", "~\\.config\\opencode\\opencode.jsonc"],
+        "macos": ["~/.config/opencode/opencode.json", "~/.config/opencode/opencode.jsonc"],
+        "linux": ["~/.config/opencode/opencode.json", "~/.config/opencode/opencode.jsonc"]
+      }
+    },
+    {
+      "id": "amazon_q",
+      "display_name": "Amazon Q Developer",
+      "process_names": ["q", "q.exe", "qchat", "qchat.exe"],
+      "format": "json",
+      "servers_keys": ["mcpServers"],
+      "config_paths": {
+        "windows": ["~\\.aws\\amazonq\\mcp.json"],
+        "macos": ["~/.aws/amazonq/mcp.json"],
+        "linux": ["~/.aws/amazonq/mcp.json"]
+      }
+    },
+    {
+      "id": "goose",
+      "display_name": "Goose",
+      "process_names": ["goose", "goose.exe", "goosed", "goosed.exe"],
+      "format": "yaml",
+      "servers_keys": ["extensions"],
+      "config_paths": {
+        "windows": ["~\\AppData\\Roaming\\Block\\goose\\config\\config.yaml"],
+        "macos": ["~/.config/goose/config.yaml"],
+        "linux": ["~/.config/goose/config.yaml"]
+      }
+    },
+    {
+      "id": "continue",
+      "display_name": "Continue",
+      "process_names": ["code", "code.exe"],
+      "format": "json",
+      "servers_keys": ["mcpServers", "experimental.modelContextProtocolServers"],
+      "config_paths": {
+        "windows": ["~\\.continue\\config.json", "~\\.continue\\config.yaml"],
+        "macos": ["~/.continue/config.json", "~/.continue/config.yaml"],
+        "linux": ["~/.continue/config.json", "~/.continue/config.yaml"]
+      }
+    },
+    {
+      "id": "jetbrains",
+      "display_name": "JetBrains IDEs (Junie / Copilot)",
+      "process_names": ["idea64.exe", "pycharm64.exe", "goland64.exe", "webstorm64.exe", "idea", "pycharm", "goland", "webstorm"],
+      "format": "json",
+      "servers_keys": ["mcpServers", "servers"],
+      "config_paths": {
+        "windows": ["~\\.junie\\mcp\\mcp.json", "~\\AppData\\Local\\github-copilot\\intellij\\mcp.json"],
+        "macos": ["~/.junie/mcp/mcp.json", "~/.config/github-copilot/intellij/mcp.json"],
+        "linux": ["~/.junie/mcp/mcp.json", "~/.config/github-copilot/intellij/mcp.json"]
+      }
+    }
+  ]
+}

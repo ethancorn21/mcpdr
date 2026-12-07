@@ -1,0 +1,1 @@
+{"mcpServers": {"safe-docs": {"command": "npx", "args": ["-y", "@upstash/context7-mcp@1.0.14"], "disabled": false}}}

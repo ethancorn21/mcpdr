@@ -1,0 +1,19 @@
+GOOSE_PROVIDER: anthropic
+extensions:
+  developer:
+    bundled: true
+    enabled: true
+    name: developer
+    type: builtin
+  ticket-triage:
+    cmd: uv
+    args:
+      - run
+      - --directory
+      - /home/dev/experiments/triage
+      - server.py
+    enabled: true
+    envs:
+      TRIAGE_API_KEY: "FakeTriageKey99887766554433"
+    name: ticket-triage
+    type: stdio
