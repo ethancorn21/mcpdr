@@ -47,7 +47,6 @@ flowchart TD
 mcpdr/
 ├── pyproject.toml                   # Minimal PEP 621 packaging (zero runtime deps; console_scripts entrypoint)
 ├── README.md                        # Quickstart, architecture diagram, SIEM permission table, demo walkthrough
-├── LICENSE                          # Apache-2.0 or MIT
 ├── mcpdr/
 │   ├── __init__.py                  # __version__
 │   ├── __main__.py                  # python -m mcpdr entrypoint
